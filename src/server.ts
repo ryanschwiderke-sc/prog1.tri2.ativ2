@@ -1,19 +1,21 @@
-// aguarde a API Rest
+function timestamp() {
+    return Response.json({ time: Date.now() });
+}
 
 const server = Bun.serve({
-    port:3000,
-    routes:{
-        "/api-debugger": Bun.file(`public/api-debugger.html`) ,
+    port: 3000,
+    routes: {
+        "/api-debugger": Bun.file("public/api-debugger.html"),
         "/test": {
-            GET: () => Response.json({ time: Date.now}),
-            PUT: () => Response.json({ time: Date.now}),
-            POST: () => Response.json({ time: Date.now}),
-            DELETE: () => Response.json({ time: Date.now}),
-        }
+            GET: timestamp,
+            PUT: timestamp,
+            POST: timestamp,
+            DELETE: timestamp,
+        },
     },
-    fetch(){
-        return new Response('not found', {status: 404})
-    }
-})
+    fetch() {
+        return new Response("not found", { status: 404 });
+    },
+});
 
-console.log(`server running on port: http://localhost:${server.port}`)
+console.log(`Servidor disponível em http://localhost:${server.port}`);
