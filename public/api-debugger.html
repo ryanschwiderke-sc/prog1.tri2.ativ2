@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title>Debugger</title>
+    <title>Teste da API</title>
 </head>
 <body>
     <div>
-        <input name="url">
-        <select name="method">
+        <label>URL <input name="url" value="/test"></label>
+        <label>Método <select name="method">
             <option>GET</option>
             <option>POST</option>
             <option>PUT</option>
             <option>DELETE</option>
-        </select>
-        <textarea name="body"></textarea>
+        </select></label>
+        <label>Corpo <textarea name="body"></textarea></label>
         <button id="execute">Executar</button>
     </div>
     <pre id="result">resultado aqui</pre>
@@ -24,13 +24,24 @@
         const btExec = document.querySelector('#execute')
         const result = document.querySelector('#result')
 
-        btExec.addEventListener('click', async ev => {
-            const request = await fetch(elUrl.value,{
-                method: elMethod.value,
-                body: elBody.value.trim() === '' ? undefined : elBody.value,
-            })
-            const response = await request.text()
-            result.innerHTML = response
+        btExec.addEventListener('click', async () => {
+            const method = elMethod.value
+            const body = elBody.value.trim()
+            btExec.disabled = true
+            result.textContent = 'Enviando…'
+
+            try {
+                const response = await fetch(elUrl.value.trim(), {
+                    method,
+                    body: method === 'GET' || !body ? undefined : body,
+                })
+                const text = await response.text()
+                result.textContent = `HTTP ${response.status}\n${text}`
+            } catch (error) {
+                result.textContent = `Erro na requisição: ${error.message}`
+            } finally {
+                btExec.disabled = false
+            }
         })
     </script>
 </body>
